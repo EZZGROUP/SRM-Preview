@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>System Recovery & Maintenance</title>
+<style>
+:root{--dark:#182734;--nav:#25465d;--accent:#28618b;--pale:#abcfe5;--bg:#eaf1f6;--surface:#fff;--ink:#182734;--muted:#4d6274;--line:#c6d4df}*{box-sizing:border-box}body{margin:0;background:#101e29;font:14px/1.5 'Segoe UI',Arial,sans-serif;color:#f5f9fc}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #89bfeb;outline-offset:2px}#app{max-width:960px;margin:24px auto;border:1px solid #466073;background:var(--dark);border-radius:10px;overflow:hidden;box-shadow:0 10px 45px #0004}.bar{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #466073}.mark{width:38px;height:38px;display:grid;place-items:center;background:var(--nav);border:1px solid #52748a;border-radius:6px;color:var(--pale)}.brand{flex:1;font-weight:650;font-size:16px}.sub{font-size:12px;color:#c6deee;font-weight:400}.badge{font-size:11px;color:#e3f1fa;background:#304d61;padding:5px 9px;border-radius:4px}.home{padding:24px;min-height:590px}.home h2{color:#fff}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0}.tile{display:flex;align-items:center;gap:14px;text-align:left;background:var(--nav);border:1px solid #52748a;border-radius:6px;padding:14px 15px;min-height:80px;color:#fff}.tile:hover{background:#315873;border-color:#abcfe5}.tile b{display:block;font-size:15px;color:#fff}.tile small{color:#c6deee}.tile svg,.mark svg{width:25px;height:25px;flex-shrink:0;color:#abcfe5}.workspace{background:var(--bg);color:var(--ink);min-height:590px;padding:22px;display:flex;flex-direction:column}.workspace.dark{--bg:#1c2d3c;--surface:#263b4c;--ink:#f5f9fc;--muted:#c6dfec;--line:#496276;--accent:#367dac}.workspace.high{--bg:#f5f8fa;--surface:#fff;--ink:#101e2a;--muted:#243f53;--line:#7b96a8;--accent:#164c77}h2{font-size:22px;color:var(--ink);margin:0 0 6px;line-height:1.3}h3{font-size:15px;color:var(--ink);margin:0 0 10px}p{margin:5px 0 12px}.muted{color:var(--muted);font-size:12px}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:5px}.panel{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:15px;margin:9px 0}.btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:8px 13px}.btn:hover:not(:disabled){filter:brightness(.96)}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.warning{background:#fff3de;border-color:#dfbb80;color:#774b13}.danger{background:#fff0ee;border-color:#dbb0aa;color:#8b312a}.footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:15px}.space{flex:1}.steps{display:flex;gap:6px;margin:13px 0}.step{flex:1;border-bottom:3px solid var(--line);padding:5px 0;font-size:12px;color:var(--muted)}.step.active{border-color:var(--accent);font-weight:700;color:var(--ink)}.step.done{border-color:#468763}.note{background:#e0edf7;border:1px solid #b9d1e5;color:#25465d;border-radius:5px;padding:12px;margin:9px 0;font-size:13px}.note.warn{background:#fff5dd;border-color:#e4cea0;color:#765009}.note.ok{background:#e5f3e9;border-color:#b9d9c4;color:#255c3a}.note.error{background:#fbe6e5;border-color:#e2b4b1;color:#8a3029}.label{display:block;font-size:13px;color:var(--ink);font-weight:650;margin:10px 0 5px}input[type=text],input[type=password],select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:9px;width:100%;min-width:0}.field{display:flex;gap:7px;align-items:center}.field input{flex:1}.check{display:flex;align-items:flex-start;gap:8px;margin:10px 0;color:var(--ink);font-size:13px}.check input{margin-top:4px;flex-shrink:0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;text-align:left;color:var(--ink)}th,td{padding:9px 6px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted)}tr.chosen{background:#d9e9f7;color:#182734}.tag{font-size:11px;white-space:nowrap;background:#e5eaf0;color:#475e72;border-radius:3px;padding:3px 6px}.tag.good{background:#e1f0e5;color:#255c3a}.tag.warn{background:#fff0db;color:#87541d}.tag.bad{background:#fbe4e3;color:#8a3029}.kv{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.5fr);gap:9px;font-size:13px}.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){color:var(--ink);font-weight:600;overflow-wrap:anywhere}.explorer{border:1px solid var(--line);background:var(--surface);border-radius:5px;overflow:hidden}.address{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line)}.path{flex:1;padding:7px;border:1px solid var(--line);overflow-wrap:anywhere;color:var(--ink)}.expbody{display:flex;min-height:240px}.places{width:115px;border-right:1px solid var(--line);flex-shrink:0;padding:7px;background:var(--bg)}.place,.file{display:block;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:10px 7px;font-size:13px}.file{border-bottom:1px solid var(--line);overflow-wrap:anywhere}.place:hover,.file:hover,.file.selected{background:#d9e9f7;color:#182734}.filelist{flex:1;min-width:0}.formats{padding:10px;background:var(--bg);border-top:1px solid var(--line);color:var(--muted);font-size:11px}.formats b{color:var(--ink)}.bottom{background:#101e29;color:#c6deee;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:12px}.bottom button{background:#203b50;border:1px solid #496477;border-radius:4px;padding:5px 9px;color:#e6f2f9}.progress{height:16px;background:#c5d4df;border-radius:4px;overflow:hidden;margin:15px 0}.fill{height:100%;background:#28618b;transition:width .2s}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tool{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:5px;text-align:left;color:var(--ink)}.tool b{display:block}.tool small{color:var(--muted)}.disk{display:flex;gap:3px;margin:8px 0 16px}.partition{padding:8px;border:1px solid #9eb9d0;border-top:5px solid #426e99;background:#dce9f5;color:#25465d;min-width:20px;font-size:12px;overflow:hidden}.partition.lab{background:#dfefe5;border-top-color:#488360;color:#255b38}.log{background:var(--bg);border:1px solid var(--line);padding:12px;white-space:pre-wrap;font:12px/1.6 Consolas,monospace;color:var(--ink)}.start{display:flex;gap:8px;flex-wrap:wrap;background:#25465d;padding:12px;border-radius:5px}.start button{background:#182734;color:#fff;border:1px solid #52748a;padding:8px 12px;border-radius:4px}@media(max-width:620px){#app{margin:0;border-radius:0}.home,.workspace{padding:12px}.bar{padding:12px}.tile{padding:10px;gap:8px;min-height:90px}.tile b{font-size:13px}.tile small{font-size:11px}.tile svg{width:20px;height:20px}.places{width:75px}td,th{padding:7px 4px}.step{font-size:10px}.bottom{gap:5px;flex-wrap:wrap}.brand{font-size:14px}}
+</style></head><body><main id="app"><header class="bar"><span class="mark" aria-hidden="true">▣</span><div class="brand">System Recovery &amp; Maintenance<div class="sub">Independent System Management Environment</div></div><span class="badge">WEB SIMULATION</span></header><div id="view"></div><footer id="bottom" class="bottom"></footer></main>
+<script>
+'use strict';
+const view=document.getElementById('view'),bottom=document.getElementById('bottom'),root=document.getElementById('app');
+const bs=String.fromCharCode(92), esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const join=(p,n)=>p+(p.endsWith(bs)?'':bs)+n;
+const items=[
+['install','Install Operating System','Install a new Windows system','M3 3h18v13H3ZM8 21h8m-4-5v5m0-15v7m-3-3 3 3 3-3'],
+['restore','Restore Operating System','Restore an existing system image','M3 9a9 9 0 1 1 2 10M3 3v6h6m3-1v5l3 2'],
+['capture','Capture Operating System','Create a system backup image','M4 3h16v18H4ZM8 3v6h8V3M8 21v-8h8v8'],
+['repair','Repair Operating System','Repair Windows and boot records','M14 5a5 5 0 0 0-6 6L3 16a3 3 0 0 0 4 4l5-5a5 5 0 0 0 7-6l-4 4-4-4 3-4Z'],
+['disk','Disk Management','Manage disks and partitions','M3 13h18v8H3Zm0 2L6 5h12l3 10M7 17h1m3 0h1'],
+['files','File Manager','Browse and manage files','M3 19V5h6l3 3h9v11Z'],
+['security','Security & BitLocker','Manage volume protection','M12 3 3 7v6c0 4 9 8 9 8s9-4 9-8V7Zm-3 9 2 2 4-4'],
+['firefox','Mozilla Firefox','Internet and online assistance','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3a14 14 0 0 0 0 18m0-18a14 14 0 0 1 0 18'],
+['advanced','Advanced Tools','PowerShell, CMD and DISM','M3 5h18v14H3Zm4 4 3 3-3 3m6 0h4'],
+['settings','System Settings','Display and environment preferences','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-2-6-1 3-3 1-3 3 2 2-1 4 4 2 2 3 4-1 1-3 3-1 3-3-2-3 1-4-4-2-3-1Z']];
+const volumes=[
+['0 / 1','EFI','EFI System','FAT32','260 MB',0],['0 / 2','C:','Windows 10','NTFS','128 GB',0],['0 / 3','D:','Windows 11','NTFS','160 GB',0],['0 / 4','H:','Data / Recovery Media','NTFS','400 GB',0],['0 / 5','RE','Recovery','NTFS','1 GB',0],['1 / 1','V:','Windows Lab','NTFS','32 GB',1],['2 / 1','W:','Encrypted Lab','NTFS','8 GB',2]];
+const drives=['C:','D:','H:','V:','W:'].map(d=>d+bs),fs=Object.create(null);
+const F=(name,size='')=>({name,type:'file',size}),D=name=>({name,type:'folder'});
+fs[drives[0]]=[D('Windows'),D('Users'),D('Program Files')];fs[drives[1]]=[D('Windows'),D('Users')];fs[drives[2]]=[D('Windows Media'),D('Backups'),D('Keys'),D('Projects')];fs[join(drives[2],'Windows Media')]=[F('Windows 11.iso','5.4 GB'),F('Windows 10.iso','4.8 GB'),D('Extracted Setup')];fs[join(join(drives[2],'Windows Media'),'Extracted Setup')]=[F('setup.exe'),D('sources')];fs[join(drives[2],'Backups')]=[F('Example-Windows.wim','18 GB'),F('Windows.esd'),F('Cloud-PC.vhdx'),F('System.ffu'),F('install.swm'),D('WindowsImageBackup'),D('Lab')];fs[join(join(drives[2],'Backups'),'Lab')]=[];fs[join(join(drives[2],'Backups'),'WindowsImageBackup')]=[D('DEMO-PC')];fs[join(drives[2],'Keys')]=[F('DEMO-KEY.bek'),F('DEMO-CERT.cer')];fs[drives[3]]=[D('Windows'),D('Users'),D('Test Files')];fs[join(drives[3],'Test Files')]=[F('Example.txt','1 KB')];fs[drives[4]]=[D('Personal Files')];
+let env='desktop',theme='light',locked=true,encrypted=true,clipboard=null,timer=null;
+const init=mode=>({mode,stage:0,media:'',volume:'',dest:'',name:'Windows-Backup',index:'',auth:false,format:false,confirm:false,browse:null,dialog:'',method:'password',credential:'',pin:'',msg:'',pct:0,run:false,done:false,cancel:false,external:'',repair:'scan',detail:'',start:false,rename:false,result:[]});
+let s=init('home');
+const b=(t,a,c='',disabled=false)=>`<button class="btn ${c}" data-action="${a}" ${disabled?'disabled':''}>${t}</button>`;
+const note=(t,c='')=>`<div class="note ${c}">${t}</div>`;
+const panel=(t,h)=>`<section class="panel"><h3>${t}</h3>${h}</section>`;
+const kv=r=>`<div class="kv">${r.map(a=>`<span>${esc(a[0])}</span><span>${esc(a[1])}</span>`).join('')}</div>`;
+const label=t=>`<label class="label">${t}</label>`;
+const field=(v,p,a)=>`<div class="field"><input type="text" readonly value="${esc(v)}" placeholder="${p}" aria-label="${p}">${b('Browse…',a)}</div>`;
+const title=m=>items.find(r=>r[0]===m)?.[1]||'Maintenance Console';
+const heading=(t,sub='')=>`<div class="head"><div><h2>${t}</h2>${sub?`<p class="muted">${sub}</p>`:''}</div>${b('⌂ Main Menu','home','',s.run)}</div>`;
+const getvol=()=>volumes.find(d=>d[1]===s.volume);
+const forms={install:['Select media','Analysis','Destination','Confirm'],restore:['Select image','Analysis','Destination','Confirm'],capture:['Select source','Save image','Confirm'],repair:['Select Windows','Select repair','Confirm']};
+function reset(mode){clearInterval(timer);s=init(mode);if(mode==='files')s.browse={purpose:'manager',path:'This PC',selected:''};render()}
+function rule(d,read=false){
+ const l=d[1];if(['EFI','RE'].includes(l))return ['System Critical','Reserved boot or recovery partition.'];
+ if(l==='C:'&&env==='desktop')return ['System Critical',read?'Active Windows requires a validated live-image engine or offline boot.':'The selected partition contains the currently running Windows installation. Restart into System Recovery & Maintenance to perform this operation safely.'];
+ if(l==='W:'&&locked&&encrypted)return ['BitLocker Locked','Unlock the encrypted volume first.'];
+ if(read)return ['Available','Read access permitted; no modification authorization needed.'];
+ if(s.media.startsWith(l+bs))return ['System Critical','Contains the source file for this operation.'];
+ if(l==='H:'&&env==='recovery')return ['System Critical','Contains the active example recovery carrier.'];
+ if(l==='V:'||l==='W:')return ['Available','Virtual test volume.'];
+ return ['Protected','Existing operating system or user data. Additional authorization required.'];
+}
+function tag(v){return `<span class="tag ${v==='Available'?'good':v==='Protected'?'warn':v==='System Critical'?'bad':''}">${v}</span>`}
+function table(read=false,details=false){
+ return `<div class="tablewrap"><table><thead><tr><th></th><th>Disk / Part.</th><th>Volume</th><th>FS</th><th>Capacity</th><th>Access</th></tr></thead><tbody>${volumes.map((d,i)=>{let status=rule(d,read)[0],sel=details?s.detail===String(i):s.volume===d[1];return `<tr class="${sel?'chosen':''}"><td><input type="radio" name="volume" aria-label="${esc(d[1]+' '+d[2])}" ${details?'data-detail="'+i+'"':'data-volume="'+esc(d[1])+'"'} ${sel?'checked':''}></td><td>${d[0]}</td><td><b>${d[1]}</b> ${d[2]}</td><td>${d[3]}</td><td>${d[4]}</td><td>${tag(status)}</td></tr>`}).join('')}</tbody></table></div>`
+}
+function checkvol(read){const d=getvol();if(!d)return false;const r=rule(d,read)[0];return r==='Available'||(r==='Protected'&&s.auth)}
+function wizardhead(){return heading(title(s.mode))+`<div class="steps">${forms[s.mode].map((x,i)=>`<div class="step ${i===s.stage?'active':i<s.stage?'done':''}">${i+1}. ${x}</div>`).join('')}</div>`}
+function foot(t='Next',ok=true){return `<div class="footer">${b('Cancel','home')}<div class="space"></div>${s.stage?b('Back','back'):''}${b(t,'next','primary',!ok)}</div>`}
+function pickVolume(read){
+ let d=getvol(),r=d?rule(d,read):null;
+ return panel(read?'Select source partition':'Select destination partition',table(read))+
+ (r?panel('Selected partition',kv([['Identity','Disk / partition '+d[0]],['Volume',d[1]+' '+d[2]],['Access',r[0]],['Reason',r[1]]])):'')+
+ (r&&r[0]==='Protected'?(s.auth?note('Permission granted for '+esc(s.volume)+' for this operation only.','warn'):panel('Additional authorization required',note('Existing data and the operating system may be overwritten. Other partitions remain protected.','warn')+b('Allow Modification…','allow','warning'))):'')+
+ (r&&r[0]==='BitLocker Locked'?note('Unlock this volume with a supported protector.')+b('Unlock Volume…','unlock','primary'):'')+foot('Next',checkvol(read))
+}
+function analyze(){
+ let p=s.media.toLowerCase();
+ if(s.mode==='install'){let ok=p.endsWith('.iso')||p.endsWith('setup.exe');return [ok,ok?'Windows installation media':'Unsupported media',ok?'Windows Setup':'None']}
+ if(p.endsWith('.wim'))return [true,'Windows Imaging Format','DISM — Apply Image'];
+ if(p.endsWith('.esd'))return [false,'ESD image','DISM inspection / export'];
+ if(p.endsWith('.swm'))return [false,'Split Windows image (SWM)','DISM split-image route'];
+ if(p.endsWith('.ffu'))return [false,'Full Flash Update (disk image)','DISM FFU'];
+ if(p.endsWith('.vhd')||p.endsWith('.vhdx'))return [false,'Virtual disk image','Virtual disk recovery'];
+ if(p.includes('windowsimagebackup'))return [false,'Windows system image backup','System Image Recovery'];
+ return [false,'Unknown image type','None']
+}
+function output(){return join(s.dest,s.name.trim()+'.wim')}
+function outputError(){
+ if(!s.dest)return 'Select a destination folder.';
+ if(!s.name.trim()||/[\\/:*?"<>|]/.test(s.name)||/[. ]$/.test(s.name)||/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(s.name.trim()))return 'Enter a valid Windows file name.';
+ if(s.dest.startsWith(s.volume+bs))return 'Choose a different volume for the image.';
+ if(s.dest.startsWith('W:')&&locked&&encrypted)return 'Destination volume is locked.';
+ if((fs[s.dest]||[]).some(f=>f.name.toLowerCase()===(s.name.trim()+'.wim').toLowerCase()))return 'A file with this name already exists.';
+ return ''
+}
+function review(){
+ if(s.mode==='capture')return [['Source',s.volume+' '+getvol()?.[2]],['Destination',output()],['Format','WIM'],['Source modification','Not required']];
+ if(s.mode==='repair')return [['Windows volume',s.volume+' '+getvol()?.[2]],['Operation',s.repair==='scan'?'Read-only diagnostics':s.repair==='system'?'Offline system repair':'Boot recovery'],['Native engine',s.repair==='boot'?'BCDBoot / recovery tools':'DISM / SFC / diagnostics']];
+ return [['Source',s.media],...(s.mode==='restore'?[['Image index',s.index]]:[]),['Destination',s.volume+' '+getvol()?.[2]],['Authorization',s.auth?'This partition / operation only':'Available test volume'],['Preparation',s.format?'Format selected partition':'Suitable empty destination'],['Native engine',s.mode==='install'?'Windows Setup':'DISM — Apply Image']]
+}
+function finalOK(){return s.confirm&&(s.mode==='capture'?checkvol(true)&&!outputError():s.mode==='repair'?checkvol(s.repair==='scan'):checkvol(false)&&(!s.auth||s.format)&&analyze()[0]&&(s.mode!=='restore'||!!s.index))}
+function wizard(){
+ const x=wizardhead(),m=s.mode,n=s.stage;
+ if(m==='capture'&&n===0)return x+pickVolume(true);
+ if((m==='install'||m==='restore')&&n===0)return x+panel('Source',field(s.media,'Select installation media or image','media')+(m==='restore'?'<div style="margin-top:8px">'+b('Select Backup Folder','backup')+'</div>':''))+foot('Analyze',!!s.media);
+ if((m==='install'||m==='restore')&&n===1){let a=analyze();return x+panel('Analysis results',kv([['Source',s.media],['Detected type',a[1]],['Native engine',a[2]],['Status',a[0]?'Demonstration route':'Not enabled']]))+note(a[0]?'Source recognized using fictional metadata.':'Identified, but the recovery route needs separate validation.',a[0]?'ok':'warn')+(m==='restore'&&a[0]?panel('Image index',`<select id="index" aria-label="Image index"><option value="">Select an image index…</option><option value="1" ${s.index==='1'?'selected':''}>1 — Example Windows Pro</option><option value="2" ${s.index==='2'?'selected':''}>2 — Example Windows Enterprise</option></select>`):'')+foot('Next',a[0]&&(m!=='restore'||!!s.index))}
+ if((m==='install'||m==='restore')&&n===2)return x+pickVolume(false);
+ if(m==='capture'&&n===1)return x+panel('Save image',label('Destination folder')+field(s.dest,'Select destination folder','dest')+label('File name')+`<input type="text" id="name" value="${esc(s.name)}" aria-label="File name">`+label('Image format')+'<select aria-label="Image format"><option>WIM — Windows Imaging Format</option><option disabled>FFU — planned disk-level capture</option><option disabled>VHDX — planned</option></select>'+ `<div id="output" class="muted" style="margin-top:10px">${s.dest?esc(output()):''}</div>`)+`<div id="output-error">${outputError()?note(esc(outputError()),'warn'):''}</div>`+(s.volume==='W:'&&encrypted?note('A WIM from an unlocked encrypted source does not retain BitLocker protection. Protect the destination and resulting image.','warn'):'')+(s.dest&&getvol()?.[5]===volumes.find(v=>v[1]===s.dest.slice(0,2))?.[5]?note('Source and destination share a physical disk. A separate physical device is recommended.','warn'):'')+foot('Next',!outputError());
+ if(m==='repair'&&n===0)return x+pickVolume(true);
+ if(m==='repair'&&n===1)return x+panel('Select repair operation',[['scan','Inspect Windows installation','Read-only diagnostics'],['system','Repair Windows system files','DISM / SFC'],['boot','Repair boot configuration','BCDBoot / recovery tools']].map(r=>`<label class="check"><input type="radio" name="repair" data-repair="${r[0]}" ${s.repair===r[0]?'checked':''}><span><b>${r[1]}</b><br><small class="muted">${r[2]}</small></span></label>`).join(''))+(s.repair!=='scan'&&!checkvol(false)?note('Write authorization is needed before repair.','warn')+(rule(getvol(),false)[0]==='Protected'?b('Allow Modification…','allow','warning'):''):'')+foot('Next',checkvol(s.repair==='scan'));
+ return x+panel('Review operation',kv(review()))+
+ (m==='install'||m==='restore'?`<label class="check"><input type="checkbox" id="format" ${s.format?'checked':''}>Format the selected destination partition (simulated).${s.auth?' Required for this replacement example.':''}</label>`:'')+
+ note(m==='capture'?'Only the new image file will be written.':m==='install'?'Native Windows Setup controls its real destination. This policy demonstration does not constrain Setup; actual handoff requires isolation.':m==='restore'?'Formatting erases data on the selected partition; the source and unrelated partitions must remain intact.':'Actual repair requires a validated offline target and separate boot governance.','warn')+
+ `<label class="check"><input type="checkbox" id="confirm" ${s.confirm?'checked':''}>I have reviewed the exact target and accept the stated effect.</label><div class="footer">${b('Cancel','home')}<div class="space"></div>${b('Back','back')}${b(m==='install'?'Launch Windows Setup':m==='restore'?'Start Restore':m==='capture'?'Start Capture':'Start Repair','run','primary',!finalOK())}</div>`
+}
+function authorization(){return heading('Authorize modification')+panel('Protected partition',kv([['Identity',getvol()?.[0]],['Volume',s.volume+' '+getvol()?.[2]],['Permission','Selected partition and operation only']]))+note('Existing data may be lost. Other partitions remain protected. The authorization expires if the plan changes or ends.','warn')+`<label class="check"><input type="checkbox" id="consent" ${s.confirm?'checked':''}>I explicitly authorize modification of ${esc(s.volume)} for this operation.</label><div class="footer">${b('Cancel','deny')}<div class="space"></div>${b('Grant Permission','grant','warning',!s.confirm)}</div>`}
+function entries(p){if(p==='This PC')return drives.map(d=>({name:d,type:'drive'}));if(p.startsWith('W:')&&locked&&encrypted)return [];return fs[p]||[]}
+function selected(){return s.browse&&entries(s.browse.path).find(f=>f.name===s.browse.selected)}
+function parent(p){if(p==='This PC'||drives.includes(p))return 'This PC';let q=p.slice(0,p.lastIndexOf(bs));return /^[A-Z]:$/.test(q)?q+bs:q}
+function browse(purpose){s.browse={purpose,path:'This PC',selected:''};s.msg='';render()}
+function explorer(){
+ let q=s.browse,manager=q.purpose==='manager',folder=['dest','backup'].includes(q.purpose),f=selected(),candidate=folder?q.path!=='This PC'?q.path:'':f?.type==='file'?join(q.path,f.name):'',canModify=manager&&q.path.startsWith('V:'+bs);
+ let formats=q.purpose==='media'?(s.mode==='install'?'<b>Installation:</b> .iso · extracted setup.exe':'<b>Initial restore route:</b> .wim · <b>Planned:</b> .esd · .swm · .ffu · .vhd · .vhdx · WindowsImageBackup folder'):q.purpose==='key'?'<b>External recovery key:</b> .bek':q.purpose==='certificate'?'<b>Certificate:</b> .cer (example)':q.purpose==='dest'?'<b>Output:</b> .wim':q.purpose==='backup'?'<b>Planned:</b> WindowsImageBackup folder':'';
+ return `<div class="explorer"><div class="address">${b('↑ Up','up','',q.path==='This PC')}<div class="path">${esc(q.path)}</div>${b('Refresh','refresh')}</div><div class="expbody"><div class="places"><button class="place" data-place="This PC">▣ This PC</button>${drives.map(d=>`<button class="place" data-place="${esc(d)}">▤ ${d.slice(0,2)}</button>`).join('')}</div><div class="filelist">${entries(q.path).length?entries(q.path).map((f,i)=>`<button class="file ${f.name===q.selected?'selected':''}" data-file="${i}">${f.type==='folder'?'📁':f.type==='drive'?'▤':'▧'} ${esc(f.name)} <small>${esc(f.size||'')}</small></button>`).join(''):`<p class="muted" style="padding:12px">${q.path.startsWith('W:')&&locked&&encrypted?'Volume locked. Open Security & BitLocker.':'This folder is empty.'}</p>`}</div></div>${formats?`<div class="formats">${formats}</div>`:''}</div><div class="footer">${manager?b('Open','openFile','',!f)+b('Copy','copy','',!f||f.type!=='file')+b('Paste','paste','',!clipboard||!canModify)+b('Rename','rename','',!f||f.type!=='file'||!canModify):''}<div class="space"></div>${manager?b('Main Menu','home'):b('Cancel','closeBrowse')+b(folder?'Select Folder':'Select File','choose','primary',!candidate)}</div>`+
+ (manager&&s.rename?panel('Rename file',`<div class="field"><input id="newname" type="text" value="${esc(q.selected)}" aria-label="New file name">${b('Save','saveRename','primary')}${b('Cancel','cancelRename')}</div>`):'')+(s.msg?note(esc(s.msg)):'')+(!manager&&candidate?`<p class="muted">Selected: ${esc(candidate)}</p>`:'')
+}
+const demoKey=Array(8).fill('000000').join('-');
+const demo={password:'DemoPassword',recovery:demoKey,key:join(join(drives[2],'Keys'),'DEMO-KEY.bek'),certificate:join(join(drives[2],'Keys'),'DEMO-CERT.cer'),thumbprint:'DEMO-CERTIFICATE-THUMBPRINT'};
+function unlock(){
+ return heading('Unlock BitLocker Volume')+panel('Selected volume',kv([['Drive','W: — Encrypted Lab'],['Encryption','BitLocker'],['Access',locked?'Locked':'Unlocked']]))+
+ panel('Unlock method',`<select id="method" aria-label="Unlock method">${[['password','Password'],['recovery','48-digit Recovery Password'],['key','External Recovery Key (.BEK)'],['certificate','Certificate File'],['thumbprint','Certificate Thumbprint']].map(m=>`<option value="${m[0]}" ${s.method===m[0]?'selected':''}>${m[1]}</option>`).join('')}</select>`+label(s.method==='recovery'?'Recovery password (48 digits)':s.method==='password'?'Password':s.method==='key'?'External key file':s.method==='certificate'?'Certificate file':'Certificate thumbprint')+
+ (['key','certificate'].includes(s.method)?field(s.credential,'Select demonstration file',s.method):`<input autocomplete="off" type="password" id="credential" value="${esc(s.credential)}" placeholder="Enter demonstration credential" aria-label="Demonstration credential">`)+(['certificate','thumbprint'].includes(s.method)?label('Certificate PIN (if required)')+`<input autocomplete="off" type="password" id="pin" value="${esc(s.pin)}" aria-label="Certificate PIN">`:'')+`<div style="margin-top:9px">${b('Use Demo Credential','demo')}</div>`)+note('Never enter real credentials here. Only fictional credentials are accepted. No data is transmitted.','warn')+(s.msg?note(esc(s.msg),'error'):'')+`<div class="footer">${b('Cancel','closeDialog')}<div class="space"></div>${b('Unlock Volume','doUnlock','primary',!s.credential)}</div>`
+}
+function security(){
+ return heading('Security & BitLocker','Volume protection and recovery.')+panel('Volume status',`<div class="tablewrap"><table><tr><th>Volume</th><th>Encryption</th><th>Access</th></tr><tr><td>C: Windows 10</td><td>Not encrypted</td><td>System policy</td></tr><tr><td>H: Data</td><td>Not encrypted</td><td>System policy</td></tr><tr><td>W: Encrypted Lab</td><td>${encrypted?'BitLocker':'Not encrypted'}</td><td>${locked&&encrypted?'Locked':'Available'}</td></tr></table></div>`)+panel('Test volume',kv([['Volume','W:'],['Status',encrypted?(locked?'Locked':'Unlocked'):'Decrypted (simulated)']])+ '<div class="footer">'+(encrypted?b(locked?'Unlock Volume…':'Lock Volume…',locked?'unlock':'lock','primary')+b('Turn Off BitLocker…','decrypt','warning'):b('Simulate Turn On BitLocker','encrypt','warning'))+'</div>')+(s.msg?note(esc(s.msg),'ok'):'')+note(env==='desktop'?'Preferred native utility: Manage BitLocker.':'Recovery profile: use supported BitLocker components if available.')+`<div class="footer"><div class="space"></div>${b(env==='desktop'?'Open Manage BitLocker':'Open BitLocker Command Tool','bitNative','primary')}</div>`
+}
+function lockDialog(){let off=s.dialog==='decrypt';return heading(off?'Turn Off BitLocker':'Lock BitLocker Volume')+panel('W: — Encrypted Lab',off?'This would remove encryption from the entire volume.':'Close files and stop operations using the volume before locking.')+note(off?'Decryption differs from unlocking. This example does not change a real device.':'Locking retains encryption.','warn')+`<label class="check"><input type="checkbox" id="consent" ${s.confirm?'checked':''}>Confirm this action on the fictional W: volume.</label><div class="footer">${b('Cancel','closeDialog')}<div class="space"></div>${b(off?'Simulate Decryption':'Confirm Lock',off?'doDecrypt':'doLock','warning',!s.confirm)}</div>`}
+function disks(){let d=volumes[+s.detail];return heading('Disk Management','List partitions and open the appropriate native utility.')+panel('Storage devices',`<b>Disk 0 — Example physical disk</b><div class="disk">${[['EFI',1],['C: 128 GB',2],['D: 160 GB',3],['H: 400 GB',6],['RE',1]].map(r=>`<div class="partition" style="flex:${r[1]}">${r[0]}</div>`).join('')}</div><b>Disk 1 — Virtual Windows Lab</b><div class="disk"><div class="partition lab" style="flex:1">V: 32 GB</div></div><b>Disk 2 — Encrypted Lab</b><div class="disk"><div class="partition lab" style="flex:1">W: 8 GB</div></div>${table(false,true)}`)+(s.detail!==''&&d?panel('Partition details',kv([['Identity',d[0]],['Volume',d[1]+' '+d[2]],['Capacity',d[4]],['File system',d[3]],['Reason',rule(d,false)[1]]])):'')+note(env==='desktop'?'Preferred: native graphical Disk Management.':'Recovery profile: graphical availability is not assumed; DiskPart is the fallback.')+`<div class="footer">${b('Refresh','refresh')}<div class="space"></div>${b(env==='desktop'?'Open Disk Management':'Open DiskPart','diskNative','primary')}</div>`}
+const externalTools={diskGUI:['Disk Management','diskmgmt.msc / MMC'],diskCLI:['DiskPart','diskpart.exe'],bitGUI:['Manage BitLocker','Control Panel'],bitCLI:['BitLocker Command Tool','manage-bde.exe'],powershell:['Windows PowerShell','powershell.exe'],cmd:['Command Prompt','cmd.exe'],dism:['DISM','dism.exe'],firefox:['Mozilla Firefox','firefox.exe'],restart:['Restart','System restart'],shutdown:['Shut down','System shutdown']};
+function external(){let a=externalTools[s.external];return heading(a[0],'External native application handoff')+panel('Launch request',kv([['Application',a[0]],['Native component',a[1]],['Environment',env==='desktop'?'Windows Desktop':'Windows PE / Recovery'],['Mode','Simulation only']]))+note('The real application would open separately if installed and supported. This webpage cannot start it. Native tools require their own safety boundary.','warn')+(s.msg?note(esc(s.msg),'ok'):'')+`<div class="footer">${b('Back','closeExternal')}<div class="space"></div>${b('Simulate Launch','launchExternal','primary')}</div>`}
+function advanced(){return heading('Advanced Tools','Optional direct access to native utilities.')+`<div class="tools">${[['powershell','Windows PowerShell'],['cmd','Command Prompt'],['dism','DISM'],['diskCLI','DiskPart'],['bitCLI','Manage-BDE']].map(a=>`<button class="tool" data-external="${a[0]}"><b>${a[1]}</b><small>Open native utility</small></button>`).join('')}</div>`+note('Guided maintenance requires no typed commands.')}
+function settings(){return heading('System Settings','Appearance and example environment.')+panel('Workspace appearance',label('Color scheme')+`<select id="theme"><option value="light" ${theme==='light'?'selected':''}>Light — inverted main palette</option><option value="dark" ${theme==='dark'?'selected':''}>Dark — unified palette</option><option value="high" ${theme==='high'?'selected':''}>High contrast — light</option></select>`+label('Language')+'<select disabled><option>English</option></select>')+panel('Environment profile',label('Simulate available Windows components')+`<select id="env"><option value="desktop" ${env==='desktop'?'selected':''}>Windows Desktop — C: running</option><option value="recovery" ${env==='recovery'?'selected':''}>Windows PE — offline systems</option></select>`)+note('This changes the example inventory and capabilities only. No real device is queried.')+`<div class="footer"><div class="space"></div>${b('Done','home','primary')}</div>`}
+function progress(){
+ let label=s.mode==='install'?'Windows Setup handoff':s.mode==='capture'?'Image capture':s.mode==='restore'?'Image restoration':'Repair / diagnostics';
+ return heading(s.done?(s.cancel?'Operation Cancelled':'Operation Completed'):'Operation in Progress','Demonstration — no real execution')+panel(label,kv(s.result)+`<div class="progress" role="progressbar" aria-valuenow="${s.pct}" aria-valuemin="0" aria-valuemax="100"><div class="fill" style="width:${s.pct}%"></div></div><b>${s.pct}%</b> — ${s.done?(s.cancel?'Cancelled':'Simulation completed'):s.pct<16?'Preparing':s.pct<84?'Simulating '+label:'Verifying result'}<div class="log" style="margin-top:12px">[OK] Example source and target checked<br>${s.pct>=16?'[RUN] Simulated operation started<br>':''}${s.pct>=84?'[OK] Verification simulated<br>':''}${s.done?(s.cancel?'[STOP] Cancelled':'[OK] Simulation completed'):''}</div>`)+note(s.run?'No actual device operation is performed.':s.cancel?'No image output was committed.':'Operation-specific authorization expired.','ok')+`<div class="footer"><div class="space"></div>${s.run?b('Cancel Operation','stop','danger'):b('Return to Main Menu','home','primary')}</div>`
+}
+function run(){if(!finalOK())return;s.result=review();s.run=true;s.pct=0;render();timer=setInterval(()=>{s.pct=Math.min(100,s.pct+5);if(s.pct===100){clearInterval(timer);s.run=false;s.done=true;s.auth=false;s.confirm=false;if(s.mode==='capture'){fs[s.dest]=fs[s.dest]||[];fs[s.dest].push(F(s.name.trim()+'.wim','Simulated image'))}}render()},225)}
+function dashboard(){return `<div class="home"><h2>Maintenance Console</h2><div class="sub">${env==='desktop'?'Windows Desktop':'Windows PE / Recovery'} · Select an operation</div><div class="tiles">${items.map(r=>`<button class="tile" data-action="${r[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r[3]}"/></svg><span><b>${r[1]}</b><small>${r[2]}</small></span></button>`).join('')}</div>${s.start?`<div class="start">${[['settings','Settings'],['files','File Manager'],['restart','Restart'],['shutdown','Shut Down']].map(r=>`<button ${['restart','shutdown'].includes(r[0])?'data-external':'data-action'}="${r[0]}">${r[1]}</button>`).join('')}</div>`:''}</div>`}
+function render(){
+ let out='';
+ if(s.run||s.done)out=progress();
+ else if(s.external)out=external();
+ else if(s.browse)out=(s.mode==='files'?heading('File Manager','Browse and manage the example file system.'):s.dialog==='unlock'?heading('Select unlock credential'):wizardhead())+explorer();
+ else if(s.dialog==='allow')out=authorization();
+ else if(s.dialog==='unlock')out=unlock();
+ else if(['lock','decrypt'].includes(s.dialog))out=lockDialog();
+ else if(forms[s.mode])out=wizard();
+ else if(s.mode==='disk')out=disks();
+ else if(s.mode==='security')out=security();
+ else if(s.mode==='advanced')out=advanced();
+ else if(s.mode==='settings')out=settings();
+ else if(s.mode==='firefox')out=heading('Mozilla Firefox','Internet and online assistance')+panel('Browser availability',kv([['Application','Mozilla Firefox'],['Availability','Requires a compatible installed browser']]))+note('No external browser is started by this simulation.')+`<div class="footer"><div class="space"></div>${b('Open Firefox','firefoxNative','primary')}</div>`;
+ view.innerHTML=s.mode==='home'&&!s.external?dashboard():`<div class="workspace ${theme==='dark'?'dark':theme==='high'?'high':''}">${out}</div>`;
+ bottom.innerHTML=`<span>ENG</span><span>│</span><span>${env==='desktop'?'Desktop':'Recovery'}</span><span class="space"></span><button data-action="home" ${s.run?'disabled':''} title="Home">⌂</button><button data-action="files" ${s.run?'disabled':''}>Files</button><button data-action="advanced" ${s.run?'disabled':''}>Tools</button><button data-action="start" ${s.run?'disabled':''}>Start ☰</button>`
+}
+root.addEventListener('click',ev=>{
+ let t=ev.target.closest('button');if(!t||t.disabled)return;let a=t.dataset.action;
+ if(t.dataset.external){s.external=t.dataset.external;s.msg='';render();return}
+ if(t.dataset.place){s.browse.path=t.dataset.place;s.browse.selected='';s.rename=false;s.msg='';render();return}
+ if(t.dataset.file!==undefined){let f=entries(s.browse.path)[+t.dataset.file];if(!f)return;s.browse.selected=f.name;s.msg='';s.rename=false;if(f.type==='drive'||f.type==='folder'){s.browse.path=f.type==='drive'?f.name:join(s.browse.path,f.name);s.browse.selected=''}render();return}
+ if(a==='start'){if(s.mode!=='home'||s.external)reset('home');s.start=!s.start;render();return}
+ if(a==='home'||items.some(r=>r[0]===a)){if(!s.run)reset(a);return}
+ if(a==='next'){s.stage++;s.confirm=false;render()}
+ if(a==='back'){s.stage=Math.max(0,s.stage-1);s.auth=false;s.confirm=false;s.format=false;render()}
+ if(['media','dest','backup','key','certificate'].includes(a)){browse(a)}
+ if(a==='closeBrowse'){s.browse=null;render()}
+ if(a==='up'){s.browse.path=parent(s.browse.path);s.browse.selected='';s.rename=false;s.msg='';render()}
+ if(a==='choose'){let q=s.browse,f=selected();if(['dest','backup'].includes(q.purpose)){if(q.path==='This PC')return;if(q.purpose==='dest')s.dest=q.path;else s.media=q.path}else{if(!f||f.type!=='file')return;let p=join(q.path,f.name);if(q.purpose==='media'){s.media=p;s.index=''}else s.credential=p}s.browse=null;s.auth=false;s.confirm=false;render()}
+ if(a==='allow'){s.dialog='allow';s.confirm=false;render()}
+ if(a==='deny'){s.dialog='';s.confirm=false;render()}
+ if(a==='grant'&&s.confirm){s.auth=true;s.dialog='';s.confirm=false;render()}
+ if(a==='unlock'){s.dialog='unlock';s.method='password';s.credential='';s.pin='';s.msg='';s.confirm=false;render()}
+ if(a==='lock'||a==='decrypt'){s.dialog=a;s.confirm=false;render()}
+ if(a==='closeDialog'){s.dialog='';s.credential='';s.pin='';s.confirm=false;s.msg='';render()}
+ if(a==='demo'){s.credential=demo[s.method];s.msg='';render()}
+ if(a==='doUnlock'){if(s.credential!==demo[s.method]){s.credential='';s.pin='';s.msg='Demonstration credential not recognized. Use Demo Credential.';render();return}locked=false;s.dialog='';s.credential='';s.pin='';s.msg='Volume unlocked in simulation.';render()}
+ if(a==='doLock'&&s.confirm){locked=true;s.dialog='';s.confirm=false;s.msg='Volume locked in simulation.';render()}
+ if(a==='doDecrypt'&&s.confirm){encrypted=false;locked=false;s.dialog='';s.confirm=false;s.msg='Decryption simulated.';render()}
+ if(a==='encrypt'){encrypted=true;locked=true;s.msg='Encryption simulated.';render()}
+ if(a==='diskNative'||a==='bitNative'||a==='firefoxNative'){s.external=a==='diskNative'?(env==='desktop'?'diskGUI':'diskCLI'):a==='bitNative'?(env==='desktop'?'bitGUI':'bitCLI'):'firefox';s.msg='';render()}
+ if(a==='closeExternal'){s.external='';s.msg='';render()}
+ if(a==='launchExternal'){s.msg='Launch request simulated. No external application was started.';render()}
+ if(a==='refresh'){s.msg='Refreshed example information.';render()}
+ if(a==='openFile'){let f=selected();if(f){s.msg='Selected file: '+f.name;render()}}
+ if(a==='copy'){let f=selected();if(f?.type==='file'){clipboard={...f};s.msg='Copied '+f.name+' to the example clipboard.';render()}}
+ if(a==='paste'&&clipboard&&s.browse.path.startsWith('V:'+bs)){let p=s.browse.path;fs[p]=fs[p]||[];if(fs[p].some(f=>f.name.toLowerCase()===clipboard.name.toLowerCase()))s.msg='A file with that name already exists.';else{fs[p].push({...clipboard});s.msg='File copied in simulation.'}render()}
+ if(a==='rename'){s.rename=true;render()}
+ if(a==='cancelRename'){s.rename=false;render()}
+ if(a==='saveRename'){let n=document.getElementById('newname')?.value.trim(),f=selected();if(n&&f&&s.browse.path.startsWith('V:'+bs)&&!/[\\/:*?"<>|]/.test(n)&&!entries(s.browse.path).some(g=>g!==f&&g.name.toLowerCase()===n.toLowerCase())){f.name=n;s.browse.selected=n;s.rename=false;s.msg='File renamed in simulation.'}else s.msg='Choose a valid unique file name.';render()}
+ if(a==='run')run();
+ if(a==='stop'){clearInterval(timer);s.run=false;s.done=true;s.cancel=true;s.auth=false;s.confirm=false;render()}
+});
+root.addEventListener('change',ev=>{
+ let t=ev.target;
+ if(t.id==='env'){env=t.value;render()}if(t.id==='theme'){theme=t.value;render()}
+ if(t.dataset.volume){s.volume=t.dataset.volume;s.auth=false;s.confirm=false;s.format=false;render()}
+ if(t.dataset.detail!==undefined){s.detail=t.dataset.detail;render()}
+ if(t.dataset.repair){s.repair=t.dataset.repair;s.auth=false;s.confirm=false;render()}
+ if(t.id==='index'){s.index=t.value;s.auth=false;s.confirm=false;render()}
+ if(t.id==='consent'||t.id==='confirm'){s.confirm=t.checked;render()}
+ if(t.id==='format'){s.format=t.checked;s.confirm=false;render()}
+ if(t.id==='method'){s.method=t.value;s.credential='';s.pin='';s.msg='';render()}
+});
+root.addEventListener('input',ev=>{
+ let t=ev.target;if(t.id==='credential'){s.credential=t.value;let n=root.querySelector('[data-action="doUnlock"]');if(n)n.disabled=!s.credential}
+ if(t.id==='pin')s.pin=t.value;
+ if(t.id==='name'){s.name=t.value;document.getElementById('output').textContent=s.dest?output():'';document.getElementById('output-error').innerHTML=outputError()?note(esc(outputError()),'warn'):'';root.querySelector('[data-action="next"]').disabled=!!outputError()}
+});
+render();
+</script></body></html>
